@@ -19,6 +19,7 @@ mkdir -p "$DEST"
 ( cd "$SRC" && tar cf - --exclude=./out --exclude=./dist --exclude=./.git --exclude=./new-module.sh --exclude=./project-kit --exclude=./.core-version . ) | ( cd "$DEST" && tar xf - )
 cd "$DEST"
 mv java/src/examplegame "java/src/$PKG"
+mv templates/CLAUDE.module.md CLAUDE.md && rmdir templates 2>/dev/null || true   # the core's own notes stay in core
 export NAME SHORT PKG
 find . -type f \( -name '*.py' -o -name '*.java' -o -name '*.md' -o -name '*.txt' -o -name '*.json' -o -name '*.html' -o -name '*.sh' -o -name '*.yml' \) -print0 |
   xargs -0 perl -pi -e 's/Example Game/$ENV{NAME}/g; s/\bEXG\b/$ENV{SHORT}/g; s/examplegame/$ENV{PKG}/g'
