@@ -26,8 +26,8 @@ runs the headless tests and must end `BUILD OK` / `ALL OK`.
 - Wrap, never truncate, any on-screen text.
 - Write "Vassal", not "VASSAL".
 - Save every asset twice: in the repo and in the delivery folder.
-- Dropbox is only for files I share externally. Development builds go to <delivery root, e.g. iCloud
-  Drive/CCUE (C&C example)>, never Dropbox. A release copy goes to Dropbox only when I ask ("dev to live").
+- Dropbox is only for files I share externally. Development builds go to iCloud Drive/Claude Vassal
+  Development/<game>, never Dropbox. A release copy goes to Dropbox only when I ask ("dev to live").
 - Delivered modules keep one file name; beside each sits one version stub with a `Previous:` line (one in,
   one out).
 - Never overwrite a .vmod that is open in Vassal: ask me to close it.
