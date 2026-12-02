@@ -1,0 +1,29 @@
+# Folders and delivery
+
+Create these folders, then approve them for the device link (in the Claude desktop app, "Add folder" from
+the + menu) so Claude can reach them.
+
+| Folder | What goes there | Notes |
+|---|---|---|
+| `<delivery root>/` | e.g. iCloud Drive/CCUE (C&C example) | Development builds. Never Dropbox. |
+| `<delivery root>/<SHORT>/` | `<Name>.vmod` + one stub `<Name>-v<version>.txt` | One per game; set as `deliverDir` in `module.json`. |
+| `<delivery root>/<SHORT>/assets/` | second copy of every asset | Filled by `tools/deliver.sh`. |
+| `<delivery root>/<SHORT>/src/` | source bundle, if one is wanted | Optional. |
+| `<private art folder>` | publisher scans not to be committed | Used as `ART_DIR`; keep its second copy noted in the handover. |
+| `<Dropbox>/<game>/` | the ready-to-share release .vmod only | Only when Mark asks ("dev to live"); release change log there if kept. |
+| `<local clones>/` | the GitHub repos | Where Claude builds when working on the Mac. |
+
+## Delivery, step by step
+1. `./build.sh` ends `BUILD OK` / `ALL OK`.
+2. `tools/deliver.sh` (reads `deliverDir`, or `DELIVER_DIR`, or the folder given):
+   - refuses if `<Name>.vmod` is open (Vassal holds it while loaded): ask Mark to close it, then rerun;
+   - refuses a Dropbox path unless `ALLOW_DROPBOX=1` (use only when Mark asked for a release copy);
+   - replaces `<Name>.vmod` in place, writes `<Name>-v<version>.txt` (version, date, SHA-256,
+     `Previous: <version>`, change-log entry) and removes the old stub;
+   - copies `assets/` into `assets/` beside it.
+3. Tell Mark the version, what changed and what to check.
+
+## "Dev to live" (only when asked)
+Copy the delivered `<Name>.vmod` to the Dropbox release folder (`ALLOW_DROPBOX=1 tools/deliver.sh
+<Dropbox folder>`, or a plain copy plus the release change-log entry). Check first that the Dropbox copy is
+not open in Vassal.
