@@ -26,6 +26,10 @@ SRC=${SRC:-$CFG_REPO}
 [ "$SRC" != "-" ] || { echo 'no core repo: set "core": {"repo": "...", "ref": "main"} in module.json, or pass one'; exit 2; }
 HAVE=$(sed -n 's/^commit: //p' .core-version 2>/dev/null || true)
 
+norm() { sed -E 's#\.git$##; s#/+$##; s#^git@github\.com:#https://github.com/#' <<<"$1" | tr 'A-Z' 'a-z'; }
+ORIGIN=$(git remote get-url origin 2>/dev/null || true)
+if [ -n "$ORIGIN" ] && [ "$(norm "$ORIGIN")" = "$(norm "$SRC")" ]; then echo "this is the core repo itself: nothing to sync"; exit 0; fi
+
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 git clone -q "$SRC" "$tmp/core"
 git -C "$tmp/core" checkout -q "$CFG_REF" 2>/dev/null || true
