@@ -50,7 +50,7 @@ game. The sync refuses to overwrite a core file that was edited in the module: m
 `out/` (work files, `out/snapshot.png` of the test game) and `dist/` (the .vmod) are not in git.
 
 ## First steps for a new game
-1. Fill in `module.json` (with `deliverDir`, the game's delivery folder: not Dropbox), `module/LICENSE.txt`, `module/CREDITS.txt` and `docs/copyright.md` (who owns the
+1. Fill in `module.json` (`deliverDir` defaults to iCloud Drive/Claude Vassal Development/<SHORT>; never Dropbox), `module/LICENSE.txt`, `module/CREDITS.txt` and `docs/copyright.md` (who owns the
    game, and whether you may publish a module).
 2. Put the real map and counter art in `assets/` (or `ART_DIR`) and set the sizes in `src/layout.py`.
 3. Replace the example pieces in `src/build.py` with the game's, and the example checks in `test/Check.java`.

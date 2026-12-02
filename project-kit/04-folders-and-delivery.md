@@ -5,10 +5,10 @@ the + menu) so Claude can reach them.
 
 | Folder | What goes there | Notes |
 |---|---|---|
-| `<delivery root>/` | e.g. iCloud Drive/CCUE (C&C example) | Development builds. Never Dropbox. |
-| `<delivery root>/<SHORT>/` | `<Name>.vmod` + one stub `<Name>-v<version>.txt` | One per game; set as `deliverDir` in `module.json`. |
-| `<delivery root>/<SHORT>/assets/` | second copy of every asset | Filled by `tools/deliver.sh`. |
-| `<delivery root>/<SHORT>/src/` | source bundle, if one is wanted | Optional. |
+| `iCloud Drive/Claude Vassal Development/` | iCloud Drive/Claude Vassal Development (on the Mac: `~/Library/Mobile Documents/com~apple~CloudDocs/Claude Vassal Development`) | Development builds. Never Dropbox. |
+| `iCloud Drive/Claude Vassal Development/<SHORT>/` | `<Name>.vmod` + one stub `<Name>-v<version>.txt` | One per game; set as `deliverDir` in `module.json`. |
+| `iCloud Drive/Claude Vassal Development/<SHORT>/assets/` | second copy of every asset | Filled by `tools/deliver.sh`. |
+| `iCloud Drive/Claude Vassal Development/<SHORT>/src/` | source bundle, if one is wanted | Optional. |
 | `<private art folder>` | publisher scans not to be committed | Used as `ART_DIR`; keep its second copy noted in the handover. |
 | `<Dropbox>/<game>/` | the ready-to-share release .vmod only | Only when Mark asks ("dev to live"); release change log there if kept. |
 | `<local clones>/` | the GitHub repos | Where Claude builds when working on the Mac. |

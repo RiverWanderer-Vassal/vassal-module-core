@@ -10,7 +10,7 @@
     "Red",
     "Solitaire"
   ],
-  "deliverDir": "",
+  "deliverDir": "~/Library/Mobile Documents/com~apple~CloudDocs/Claude Vassal Development/EXG",
   "core": {
     "repo": "https://github.com/RiverWanderer-Vassal/vassal-module-core.git",
     "ref": "main"

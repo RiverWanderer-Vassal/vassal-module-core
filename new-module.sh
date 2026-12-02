@@ -27,6 +27,8 @@ python3 - <<'PY'
 import json, os
 p = 'module.json'; c = json.load(open(p))
 c['description'] = os.environ['NAME']
+# development builds go to iCloud Drive/Claude Vassal Development/<SHORT> (never Dropbox)
+c['deliverDir'] = '~/Library/Mobile Documents/com~apple~CloudDocs/Claude Vassal Development/' + os.environ['SHORT']
 json.dump(c, open(p, 'w'), indent=2); open(p, 'a').write('\n')
 PY
 # record which core this module starts from (tools/sync-core.sh keeps it up to date)
