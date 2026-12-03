@@ -65,6 +65,13 @@ change-log entry. When a new stub is written, the old one is removed.
 - **How to apply:** no lossy re-saves, no resizing or compacting of images or sounds, no dropped art from an
   existing module unless better art replaces it, without Mark's OK.
 
+## original-language: original-language assets always available
+Whenever a module carries a translated asset (rule book, player aid, help page, chart), it also offers the
+original-language version through a standard option.
+- **Why:** Mark's rule (2026-12-03): players must always be able to check the original.
+- **How to apply:** the Help menu lists every version the module carries, each labelled with its language,
+  the player's language first. A translation never hides or replaces anything in the original.
+
 ## game-terms: the game's own spellings and terms
 - **Why:** players know the game's words.
 - **How to apply:** on-screen text uses the game's own spellings and terms (fall back to the publisher's
