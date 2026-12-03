@@ -11,6 +11,7 @@ the + menu) so Claude can reach them.
 | `iCloud Drive/Claude Vassal Development/<SHORT>/src/` | source bundle, if one is wanted | Optional. |
 | `<private art folder>` | publisher scans not to be committed | Used as `ART_DIR`; keep its second copy noted in the handover. |
 | `<Dropbox>/<game>/` | the ready-to-share release .vmod only | Only when Mark asks ("dev to live"); release change log there if kept. |
+| `Documents/Vassal Module Logs/<game>/` | the game logs players' modules save: one folder per game, holding its `.vlog` and `<name> chat.txt` | Default for every non-C&C module (Mark, 2026-12-03). On the player's own computer; never in iCloud or Dropbox. Tests point it under `out/`. |
 | `<local clones>/` | the GitHub repos | Where Claude builds when working on the Mac. |
 
 ## Delivery, step by step
