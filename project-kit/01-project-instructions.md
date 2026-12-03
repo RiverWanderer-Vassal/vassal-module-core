@@ -32,6 +32,7 @@ runs the headless tests and must end `BUILD OK` / `ALL OK`.
   one out).
 - Never overwrite a .vmod that is open in Vassal: ask me to close it.
 - Never reduce the quality of any image or sound, or change anything players would notice, without my OK.
+- Always provide a standard option to view translated assets (rules, aids, help) in their original language.
 
 **Game rules:** check the rule books and <rules site, e.g. commandsandcolors.net (C&C example)> before
 implementing or ruling on any rule; never guess. Record each ruling (date, source) in the handover.
