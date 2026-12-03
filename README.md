@@ -31,10 +31,10 @@ downloads the Linux build of 3.8.4 (the current release) into `~/vassal`. On Lin
 | `src/seq.py` | Vassal's SequenceEncoder and trait encodings in Python (Marker, Layer, Send To Location, Report Action, Trigger, Can Rotate, Non-Rectangular, Calculated Property) |
 | `src/art.py` | placeholder art; real art from `assets/` or `$ART_DIR` replaces it file by file |
 | `assets/` | art you may commit (see `assets/README.md`) |
-| `help/index.html` | the in-module "How to use this module" page |
+| `help/` | the in-module "How to use this module" pages (`index.html` first); packing zips them to `help/How_to_use_this_module`, where Vassal's Help menu reads them |
 | `java/src/<package>/` | optional custom code (sample: `Welcome`), compiled for Java 11 and packed into the .vmod |
 | `test/Check.java` | the game's headless checks: drives pieces by their key commands, checks each one is logged in the chat |
-| `test/VassalTest.java` | (core) loads the .vmod as Vassal does, starts a game; helpers for `Check` |
+| `test/VassalTest.java` | (core) loads the .vmod as Vassal does, starts a game, checks each Help page opens; helpers for `Check`. Vassal's prefs and logs for the tests go under `out/vassal/`, never the player's own Vassal folder |
 | `tools/` | `vassal-lib.sh`, `jdk-check.sh` (no JDK internals), `deprecation-check.sh` (no deprecated Vassal API), `deliver.sh` (delivery with a version stub) |
 | `module/` | `LICENSE.txt`, `CREDITS.txt`, `CHANGELOG.txt` (all shipped in the .vmod), `DESCRIPTION.md` |
 | `docs/` | `core-rules.md` (core: rules for every module), `handover.md` (state and decisions), `copyright.md` (permission and release checklist) |
