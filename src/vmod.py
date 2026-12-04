@@ -117,7 +117,10 @@ def open_map(x, name, button='', icon='', launch='false'):
            hotkey='', icon=icon, launch=launch, mapName=name, markMoved='Never', markUnmovedHotkey='',
            markUnmovedIcon='', markUnmovedReport='', markUnmovedText='', markUnmovedTooltip='',
            moveKey='123,195', moveToFormat='$pieceName$ moves $previousLocation$ -> $location$ *',
-           moveWithinFormat='$pieceName$ moves within $location$ *', showKey='', thickness=3)
+           # Vassal reports every move on the same map with moveWithinFormat, so it must name both places;
+           # onlyReportChangedLocation leaves out a shuffle within one place
+           moveWithinFormat='$pieceName$ moves from $previousLocation$ to $location$ *',
+           onlyReportChangedLocation='true', showKey='', thickness=3)
 
 
 def map_furniture(x, zoom_levels='0.25,0.35,0.5,0.7,1.0,1.4', zoom_start=4, camera_icon='', zoom_icons=('', '', ''),
