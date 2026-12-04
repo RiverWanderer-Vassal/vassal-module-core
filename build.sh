@@ -19,8 +19,9 @@ LIBMIN=$(tools/vassal-lib.sh "$MIN")  # oldest supported Vassal
 
 rm -rf out && mkdir -p out
 if [ $PLAIN = 0 ] && [ -n "$(find java/src -name '*.java' 2>/dev/null)" ]; then
+  # the game's code (java/src) and core's shared components (java/core: vmcore.MapButtons...)
   tools/jdk-check.sh java
-  javac -Xlint:-options --release 11 -encoding UTF-8 -cp "$LIBMIN/*" -d out/modcode $(find java/src -name '*.java')
+  javac -Xlint:-options --release 11 -encoding UTF-8 -cp "$LIBMIN/*" -d out/modcode $(find java/src java/core -name '*.java' 2>/dev/null)
   echo "COMPILED against Vassal $MIN"
   tools/deprecation-check.sh "$LIB" out/modcode
 fi

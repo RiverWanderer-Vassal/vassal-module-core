@@ -87,6 +87,8 @@ for key, (title, box) in L.BOXES.items():
     zones.append((title, V.rect(*box), L.box_regions(key), None))
 V.board(x, BOARD, L.BOARD_IMAGE, zones)
 V.map_furniture(x, detail_filter='{Type=="Unit"}')
+if custom:
+    V.map_buttons(x, comment_context='Turn,Phase')   # the CCN UE standard map buttons and wheel (core vmcore.MapButtons)
 for name, px, py, slots in STACKS:
     V.setup_stack(x, BOARD, name, px, py, slots)
 x.close('VASSAL.build.module.Map')
@@ -111,7 +113,7 @@ for f in ('LICENSE.txt', 'CREDITS.txt', 'CHANGELOG.txt'):
     if os.path.exists(p):
         shutil.copy(p, os.path.join(WORK, f))
 if custom:
-    shutil.copytree(os.path.join(OUT, 'modcode', PKG), os.path.join(WORK, PKG))
+    V.pack_code(OUT, WORK)   # the game's package and core's vmcore
 
 vmod_name = f"{NAME.replace(' ', '')}_v{VERSION}.vmod"
 dist = os.path.join(ROOT, 'dist', vmod_name)
