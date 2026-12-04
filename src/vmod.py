@@ -205,7 +205,7 @@ def help_archive_name(title):
 def help_zips(work):
     """Vassal's Browser Help File unpacks a zip named help/<title, spaces as _> and opens its starting page; loose
     help/index.html files give a Help menu item that does nothing. For each Browser Help File in buildFile.xml
-    whose zip is missing, zip the loose files under work/help (subfolders kept) into it."""
+    whose zip is missing, zip the loose files under work/help into it, subfolders kept with their own entries."""
     names = {help_archive_name(e.get('title', '')) for e in ET.parse(os.path.join(work, 'buildFile.xml')).iter()
              if e.tag == P + 'documentation.BrowserHelpFile'}
     hdir = os.path.join(work, 'help')
@@ -222,8 +222,18 @@ def help_zips(work):
         if not loose:
             raise SystemExit(f'Browser Help File needs {name}, but there are no help pages in {hdir}')
         with zipfile.ZipFile(dest, 'w', zipfile.ZIP_DEFLATED) as z:
+            done = set()
             for rel in loose:
-                z.write(os.path.join(work, *rel.split('/')), rel[len('help/'):])
+                inner = rel[len('help/'):]
+                # each folder's own entry before its files: Vassal 3.8.0 unpacks a file in a folder only when the
+                # zip has the folder entry first (3.8.4 makes the folder itself)
+                parts = inner.split('/')[:-1]
+                for i in range(1, len(parts) + 1):
+                    d = '/'.join(parts[:i]) + '/'
+                    if d not in done:
+                        z.writestr(d, '')
+                        done.add(d)
+                z.write(os.path.join(work, *rel.split('/')), inner)
 
 
 def pack(work, vmod):
