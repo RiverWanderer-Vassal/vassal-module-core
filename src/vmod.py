@@ -6,6 +6,7 @@ The module is generated, never edited by hand in the Vassal editor: change src/b
 (You can still open the built .vmod in the editor to explore, then copy what you learn back here.)
 """
 import os
+import shutil
 import time
 import xml.etree.ElementTree as ET
 import zipfile
@@ -94,6 +95,30 @@ def documentation(x, about_image=None, title='About', help_title='How to use thi
     for pdf, ptitle in pdfs:
         x.leaf(P + 'documentation.BrowserPDFFile', pdfFile=pdf, title=ptitle)
     x.close()
+
+
+def map_buttons(x, buttons='zoomIn,zoomOut,fit,save,comment,help', help='How to use this module', comment_context='',
+                toolbar_zoom=False):
+    """The CCN UE standard map features (core java/core/vmcore/MapButtons.java), inside an open_map() ... close():
+    buttons down the map's right edge (any of zoomIn, zoomOut, fit, save, comment, help, in order), the wheel moving
+    the map and Ctrl/Cmd + wheel zooming about the pointer, and no toolbar zoom buttons unless toolbar_zoom.
+    help: the Help menu item the ? button opens. comment_context: properties named in a comment, e.g. 'Turn,Phase'.
+    Needs the module's custom code (build.sh compiles java/core with java/src) and pack_code()."""
+    x.leaf('vmcore.MapButtons', buttons=buttons, help=help, commentContext=comment_context,
+           toolbarZoom='true' if toolbar_zoom else 'false')
+
+
+def pack_code(out, work):
+    """Copies every package build.sh compiled (out/modcode: the game's and core's vmcore) into the module.
+    Returns the packages copied."""
+    src = os.path.join(out, 'modcode')
+    pkgs = sorted(d for d in os.listdir(src) if os.path.isdir(os.path.join(src, d))) if os.path.isdir(src) else []
+    for d in pkgs:
+        dest = os.path.join(work, d)
+        if os.path.isdir(dest):
+            shutil.rmtree(dest)
+        shutil.copytree(os.path.join(src, d), dest)
+    return pkgs
 
 
 def notes(x, icon=''):

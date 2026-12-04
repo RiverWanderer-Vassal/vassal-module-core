@@ -78,6 +78,47 @@ public class VassalTest {
     }
   }
 
+  /** The CCN UE standard map buttons (core vmcore.MapButtons), on every map that has them: found by reflection, as a
+   * module without custom code has none. Zoom in and out, the wheel, and a comment that is logged. */
+  static void checkMapButtons(GameModule gm) throws Exception {
+    final Class<?> mb;
+    try { mb = gm.getDataArchive().loadClass("vmcore.MapButtons"); }
+    catch (ClassNotFoundException e) { return; }
+    for (Map m : Map.getMapList()) {
+      final Object b = mb.getMethod("on", Map.class).invoke(null, m);
+      if (b == null) continue;
+      final String n = m.getMapName() + " buttons: ";
+      final double z0 = m.getZoom();
+      javax.swing.SwingUtilities.invokeAndWait(() -> {
+        try {
+          expect(n + "zoom in", mb.getMethod("press", String.class).invoke(b, "zoomIn"), true);
+          expect(n + "zoom in zooms in", m.getZoom() > z0, true);
+          mb.getMethod("press", String.class).invoke(b, "zoomOut");
+          expect(n + "zoom out comes back", Math.abs(m.getZoom() - z0) < 1e-6, true);
+          final java.awt.event.MouseWheelEvent w = new java.awt.event.MouseWheelEvent(m.getView(), 0, 0,
+            InputEvent.CTRL_DOWN_MASK, 10, 10, 0, false, java.awt.event.MouseWheelEvent.WHEEL_UNIT_SCROLL, 1, -1);
+          mb.getMethod("wheel", java.awt.event.MouseWheelEvent.class).invoke(b, w);
+          expect(n + "Ctrl + wheel zooms in", m.getZoom() > z0, true);
+          mb.getMethod("zoomTo", double.class, java.awt.Point.class).invoke(b, z0, new java.awt.Point(10, 10));
+          final Object c = mb.getMethod("comment", String.class).invoke(b, "test comment");
+          final StringBuilder log = new StringBuilder();
+          chat((Command) c, log);
+          expect(n + "comment is logged", log.toString().contains("#comment") && log.toString().contains("test comment"), true);
+          expect(n + "nothing drawn fails", draws(m), true);
+        }
+        catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+      });
+    }
+  }
+
+  /** The map draws without an error (its draw components included). */
+  static boolean draws(Map m) {
+    final java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(400, 300, java.awt.image.BufferedImage.TYPE_INT_RGB);
+    final java.awt.Graphics2D g = img.createGraphics();
+    try { m.paintRegion(g, new java.awt.Rectangle(0, 0, 400, 300), m.getView()); return true; }
+    finally { g.dispose(); }
+  }
+
   protected static void chat(Command c, StringBuilder log) {
     if (c == null) return;
     if (c instanceof Chatter.DisplayText) log.append(((Chatter.DisplayText) c).getMessage()).append('\n');
@@ -119,6 +160,7 @@ public class VassalTest {
       final GameModule gm = start(a[0]);
       checkHelp(gm);
       checkMoveReports(gm);
+      checkMapButtons(gm);
       body.run(gm);
       if (a.length > 1) snapshot(a[1]);
     }

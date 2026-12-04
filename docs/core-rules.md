@@ -34,6 +34,10 @@ rules with their reasons.
 - **No grid coordinates in player text** (chat reports, captions, help, notes): name places descriptively
   ("the left-flank redoubt", "Eliminated box"). `$location$` is for debugging only. When talking to Mark,
   name a square by its letter-number coordinate (e.g. C8), never an internal col,row pair.
+- **Standard map features** (Mark, 4 Dec 2026: "give me my CCN UE standard map features, including the on map
+  buttons"): every map players move pieces on gets `V.map_buttons(x)` (core `vmcore.MapButtons`): buttons down
+  its right edge (zoom in, zoom out, the whole map, save a picture, comment for the log, help, as the game needs),
+  wheel to move the map and Ctrl/Cmd + wheel to zoom about the pointer, and no toolbar zoom buttons.
 - **Wrap, never truncate.** Text in windows, labels, tooltips and charts wraps or the box grows; never cut
   it off with "…" or clip it.
 - **"Vassal"**, not "VASSAL", in all prose. Code identifiers (`VASSAL.build...`, `VASSAL_LIB`) stay as they are.

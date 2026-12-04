@@ -32,6 +32,7 @@ downloads the Linux build of 3.8.4 (the current release) into `~/vassal`. On Lin
 | `src/art.py` | placeholder art; real art from `assets/` or `$ART_DIR` replaces it file by file |
 | `assets/` | art you may commit (see `assets/README.md`) |
 | `help/` | the in-module "How to use this module" pages (`index.html` first); packing zips them to `help/How_to_use_this_module`, where Vassal's Help menu reads them |
+| `java/core/vmcore/` | (core) shared components packed with the custom code: `MapButtons`, the CCN UE standard map buttons and wheel (`V.map_buttons`) |
 | `java/src/<package>/` | optional custom code (sample: `Welcome`), compiled for Java 11 and packed into the .vmod |
 | `test/Check.java` | the game's headless checks: drives pieces by their key commands, checks each one is logged in the chat |
 | `test/VassalTest.java` | (core) loads the .vmod as Vassal does, starts a game, checks each Help page opens; helpers for `Check`. Vassal's prefs and logs for the tests go under `out/vassal/`, never the player's own Vassal folder |
