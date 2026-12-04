@@ -17,6 +17,16 @@ public class Check extends VassalTest {
 
     final GamePiece inf = find("Blue 1st Inf");
     expect("Blue 1st Inf starts in", loc(inf), "B2");
+
+    // a move by hand is logged from and to (the Example's places are grid squares; a real game names places)
+    final GamePiece inf2 = find("Blue 2nd Inf");
+    final String from = loc(inf2);
+    final java.awt.Point start = inf2.getPosition();
+    final java.awt.Point next = new java.awt.Point(start.x + 100, start.y);
+    final String to = map.locationName(next);
+    expect("move is logged", move(inf2, next), "* Blue 2nd Inf moves from " + from + " to " + to + " *");
+    expect("a shuffle within one place is not logged", move(inf2, new java.awt.Point(next.x + 5, next.y + 5)), "");
+    move(inf2, start);
     logged("flip", key(inf, KeyEvent.VK_F), "flips Blue 1st Inf");
     expect("flipped", inf.getName(), "Blue 1st Inf (reduced)");
     key(inf, KeyEvent.VK_F);
