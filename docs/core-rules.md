@@ -54,6 +54,10 @@ rules with their reasons.
   whether to send a test report. Not when a game is closed with no actions taken. The prompt has a box for a
   summary or further comments on the play test and an optional email; if the player confirms, it sends at
   once, with nothing more to do. Testers never quote versions or attach logs by hand.
+- **Once per game** (Mark, 2026-12-06: "once one player reports, stop prompting (per game)"). When any player
+  sends the game's test report, no one is asked again for that game: the sender's module puts a logged line in
+  the game (so every client, and a reopened save or log, knows it went) and keeps a record of games sent on
+  the computer. The report's title carries the game's log name, so copies from other players join one issue.
 - **One issue holds everything logged:** the full game log (`.vlog` and chat, from the game's log folder, as a
   zip), module, Vassal, Java and computer versions, turn and phase, the crash trace if any, every `#comment`
   line, and the player's summary. Kind `test` on the service (labels `mod: <module>`, `test-report`, `via-relay`).
