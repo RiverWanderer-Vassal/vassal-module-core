@@ -7,6 +7,7 @@ src/seq.py
 src/vmod.py
 test/VassalTest.java
 tools/deliver.sh
+tools/register-reports.py
 tools/deprecation-check.sh
 tools/jdk-check.sh
 tools/sync-core.sh
