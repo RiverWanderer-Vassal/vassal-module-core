@@ -8,11 +8,12 @@
 Reads "report" in module.json: {"id": "Waterloo200", "vendor": "...", "designer": "...", "series": "...", "blurb": "..."}
 (vendor, designer, series and blurb, the README's words after the name, optional; id defaults to the name without spaces). Adds, where missing:
   fairplay-service  src/reports.js   the MODULES line (id, labels, name)
+                    wrangler.jsonc   the id in the MODULES variable (the modules the service accepts)
   vassal-module-issues  .github/workflows/labels.yml       the labels, and tagging old issues
                         .github/workflows/categories.yml   the names that give the categories
                         README.md                          the module in the list
 Run it once per module, then open a pull request in each repo; Mark deploys the service
-(cd ~/Documents/GitHub/fairplay-service; npm run deploy). Changes nothing that is already there.
+(cd ~/Documents/GitHub/fairplay-service && npm run deploy). Changes nothing that is already there.
 """
 import json, os, re, sys
 
@@ -52,6 +53,12 @@ if len(sys.argv) == 2 and sys.argv[1] == '--print':
 if len(sys.argv) != 3: sys.exit(__doc__)
 svc, iss = sys.argv[1], sys.argv[2]
 print(add_after(f'{svc}/src/reports.js', r'^const MODULES = \{\n(?:  .*\n)*?(?=\};)', service_line, f'  {rid}: '))
+w = f'{svc}/wrangler.jsonc'; ws = open(w, encoding='utf-8').read()
+mm = re.search(r'"MODULES": "([^"]*)"', ws)
+if not mm: sys.exit(f'{w}: no MODULES variable')
+if rid in mm.group(1).split(','): print('  already there: wrangler.jsonc')
+else:
+    open(w, 'w', encoding='utf-8').write(ws[:mm.start(1)] + mm.group(1) + ',' + rid + ws[mm.end(1):]); print('  added to wrangler.jsonc')
 print(add_after(f'{iss}/.github/workflows/categories.yml', r'^ *const MODULES = \[\n(?: *\[\[.*\n)*', cat_line, f'"mod: {name}"'))
 lab = f'{iss}/.github/workflows/labels.yml'
 for l in label_lines:
