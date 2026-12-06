@@ -14,5 +14,12 @@
   "core": {
     "repo": "https://github.com/RiverWanderer-Vassal/vassal-module-core.git",
     "ref": "main"
+  },
+  "report": {
+    "id": "ExampleGame",
+    "vendor": "",
+    "designer": "",
+    "series": "",
+    "blurb": ""
   }
 }

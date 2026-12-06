@@ -111,7 +111,7 @@ for f in ('LICENSE.txt', 'CREDITS.txt', 'CHANGELOG.txt'):
     if os.path.exists(p):
         shutil.copy(p, os.path.join(WORK, f))
 if custom:
-    shutil.copytree(os.path.join(OUT, 'modcode', PKG), os.path.join(WORK, PKG))
+    V.custom_code(OUT, WORK, PKG)   # the game's package and core's vmcore
 
 vmod_name = f"{NAME.replace(' ', '')}_v{VERSION}.vmod"
 dist = os.path.join(ROOT, 'dist', vmod_name)

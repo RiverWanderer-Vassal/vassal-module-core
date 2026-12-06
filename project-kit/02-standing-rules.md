@@ -13,6 +13,16 @@ Every game action writes a line to the chat log (a Report Action on every key co
   it. A command without a report line is unfinished. Logs from players are evidence: keep them, never
   "tidy" them.
 
+## reports-no-account: test reports, no GitHub account
+Every module has Help > Report an issue or request, and asks for a test report when a game that saw play is
+closed or crashes (summary box, optional email); on Send it goes at once as one issue per game, with
+everything logged, to the public vassal-module-issues. Once one player has sent a game's report, nobody is
+asked again for that game.
+- **Why:** Mark (2026-12-06): "no github account required is the requirement"; "give the player a one stop
+  shop"; "once one player reports, stop prompting (per game)". Testers never quote versions or attach logs.
+- **How to apply:** core's vmcore code (docs/core-rules.md, "Reporting"); the game supplies only its
+  `GameReports` host. Register each new module with tools/register-reports.py; Mark deploys the service.
+
 ## no-coordinates: no hex coordinates in player text
 Chat reports, captions, help pages, notes and video narration describe places ("a French Left redoubt",
 "the Eliminated box"), never by hex or grid coordinate.

@@ -20,15 +20,18 @@ mkdir -p "$DEST"
 cd "$DEST"
 mv java/src/examplegame "java/src/$PKG"
 mv templates/CLAUDE.module.md CLAUDE.md && rmdir templates 2>/dev/null || true   # the core's own notes stay in core
-export NAME SHORT PKG
+RID=$(printf '%s' "$NAME" | tr -cd 'A-Za-z0-9'); export NAME SHORT PKG RID
 find . -type f \( -name '*.py' -o -name '*.java' -o -name '*.md' -o -name '*.txt' -o -name '*.json' -o -name '*.html' -o -name '*.sh' -o -name '*.yml' \) -print0 |
-  xargs -0 perl -pi -e 's/Example Game/$ENV{NAME}/g; s/\bEXG\b/$ENV{SHORT}/g; s/examplegame/$ENV{PKG}/g'
+  xargs -0 perl -pi -e 's/Example Game/$ENV{NAME}/g; s/\bEXG\b/$ENV{SHORT}/g; s/examplegame/$ENV{PKG}/g; s/\bExampleGame\b/$ENV{RID}/g'
 python3 - <<'PY'
 import json, os
 p = 'module.json'; c = json.load(open(p))
 c['description'] = os.environ['NAME']
 # development builds go to iCloud Drive/Claude Vassal Development/<SHORT> (never Dropbox)
 c['deliverDir'] = '~/Library/Mobile Documents/com~apple~CloudDocs/Claude Vassal Development/' + os.environ['SHORT']
+# the module's id with the report service (docs/core-rules.md, "Reporting"); fill in vendor, designer, series, blurb
+import re
+c['report'] = {'id': re.sub(r'[^A-Za-z0-9]', '', os.environ['NAME']), 'vendor': '', 'designer': '', 'series': '', 'blurb': ''}
 json.dump(c, open(p, 'w'), indent=2); open(p, 'a').write('\n')
 PY
 # record which core this module starts from (tools/sync-core.sh keeps it up to date)
@@ -51,3 +54,6 @@ fi
 git init -q -b main 2>/dev/null || { git init -q; git checkout -q -b main; }
 git add -A && git commit -qm "Start $NAME from the Vassal module template"
 echo "Made $DEST. Next: cd \"$DEST\" && ./build.sh"
+echo "Before the first delivery, register it for reports (no GitHub account needed by players):"
+echo "  fill in \"report\" in module.json, then tools/register-reports.py <fairplay-service clone> <vassal-module-issues clone>,"
+echo "  open a pull request in each, and give Mark the deploy commands (cd ~/Documents/GitHub/fairplay-service && npm run deploy)."
