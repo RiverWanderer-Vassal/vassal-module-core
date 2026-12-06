@@ -32,8 +32,10 @@ downloads the Linux build of 3.8.4 (the current release) into `~/vassal`. On Lin
 | `src/art.py` | placeholder art; real art from `assets/` or `$ART_DIR` replaces it file by file |
 | `assets/` | art you may commit (see `assets/README.md`) |
 | `help/` | the in-module "How to use this module" pages (`index.html` first); packing zips them to `help/How_to_use_this_module`, where Vassal's Help menu reads them |
-| `java/src/<package>/` | optional custom code (sample: `Welcome`), compiled for Java 11 and packed into the .vmod |
+| `java/src/<package>/` | the game's custom code (sample: `Welcome`; `GameReports`, the game's side of the logs and reports), compiled for Java 11 and packed into the .vmod |
+| `java/src/vmcore/` | (core) every game logged (`GameLogs`, `ChatLog`, `LogSaver`, `LogNames`) and the reports: Help > Report an issue or request and the test report on closing or a crash (`Reports`, `ReportForm`, `TestReport`); packed by `vmod.custom_code` |
 | `test/Check.java` | the game's headless checks: drives pieces by their key commands, checks each one is logged in the chat |
+| `test/CheckReports.java` | (core) run by `VassalTest` after `Check`: the logs and reports, against a local stand-in for the report service |
 | `test/VassalTest.java` | (core) loads the .vmod as Vassal does, starts a game, checks each Help page opens; helpers for `Check`. Vassal's prefs and logs for the tests go under `out/vassal/`, never the player's own Vassal folder |
 | `tools/` | `vassal-lib.sh`, `jdk-check.sh` (no JDK internals), `deprecation-check.sh` (no deprecated Vassal API), `deliver.sh` (delivery with a version stub) |
 | `module/` | `LICENSE.txt`, `CREDITS.txt`, `CHANGELOG.txt` (all shipped in the .vmod), `DESCRIPTION.md` |

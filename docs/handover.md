@@ -12,6 +12,9 @@ Status on <date>:
 - Pieces and their key commands: <table or list>
 - Toolbar: <buttons>
 
+## Reports
+- Report service id: `<report.id in module.json>`, registered with tools/register-reports.py on <date> (fairplay-service PR, deployed by Mark).
+
 ## Tests
 - `Check`: <what it covers>
 

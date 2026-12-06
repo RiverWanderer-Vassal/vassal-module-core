@@ -20,9 +20,9 @@ mkdir -p "$DEST"
 cd "$DEST"
 mv java/src/examplegame "java/src/$PKG"
 mv templates/CLAUDE.module.md CLAUDE.md && rmdir templates 2>/dev/null || true   # the core's own notes stay in core
-export NAME SHORT PKG
+RID=$(printf '%s' "$NAME" | tr -cd 'A-Za-z0-9'); export NAME SHORT PKG RID
 find . -type f \( -name '*.py' -o -name '*.java' -o -name '*.md' -o -name '*.txt' -o -name '*.json' -o -name '*.html' -o -name '*.sh' -o -name '*.yml' \) -print0 |
-  xargs -0 perl -pi -e 's/Example Game/$ENV{NAME}/g; s/\bEXG\b/$ENV{SHORT}/g; s/examplegame/$ENV{PKG}/g'
+  xargs -0 perl -pi -e 's/Example Game/$ENV{NAME}/g; s/\bEXG\b/$ENV{SHORT}/g; s/examplegame/$ENV{PKG}/g; s/\bExampleGame\b/$ENV{RID}/g'
 python3 - <<'PY'
 import json, os
 p = 'module.json'; c = json.load(open(p))

@@ -65,6 +65,10 @@ rules with their reasons.
   in-game `#comment` bubble has no email field.
 - **When it can't be sent,** the report is saved beside the game's logs (`Reports/`) and the player is told
   where. The tests switch sending off (`-D<package>.reportRelay=off`) and never show a modal prompt.
+- **The code is core's** (`java/src/vmcore`: `Reports`, `ReportForm`, `TestReport`, with `GameLogs`); the game
+  supplies only a `vmcore.Reports.Host` (the template's `GameReports`: id, names, where the game stands,
+  categories, texts in the player's language) and installs it in its `addTo`, after `GameLogs`. Its `build.py`
+  packs the code with `vmod.custom_code(OUT, WORK, PKG)`. `test/CheckReports.java` checks it in every build.
 - **A new module is registered with the service** before its first delivery: one `MODULES` line in
   fairplay-service `src/reports.js` (id = the module's `reportId` in `module.json`), its labels in
   vassal-module-issues `labels.yml` and `categories.yml`. `new-module.sh` prints both. Mark deploys the service.

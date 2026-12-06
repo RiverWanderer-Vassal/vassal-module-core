@@ -9,6 +9,8 @@
 - [ ] Player text: places described, no hex coordinates; text wraps, nothing truncated; "Vassal" spelling;
       the game's own terms.
 - [ ] No image or sound lost quality; nothing players would notice changed without Mark's OK.
+- [ ] Help > Report and the test report work (`CheckReports` passes); the module is registered with the report
+      service before its first delivery (`tools/register-reports.py`).
 - [ ] Version bumped in `module.json`; `module/CHANGELOG.txt` line added.
 - [ ] `./build.sh` ends `BUILD OK` / `ALL OK`; `out/snapshot.png` looked at after layout changes.
 - [ ] New or fixed assets in `assets/` (or `ART_DIR` plus its second copy).
