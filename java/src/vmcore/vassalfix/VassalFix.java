@@ -123,9 +123,17 @@ public final class VassalFix {
     if (dockIconSet || !isMac()) return;
     dockIconSet = true;
     final GameModule gm = GameModule.getGameModule();
+    log("on " + System.getProperty("os.name") + " " + System.getProperty("os.version") + " " + System.getProperty("os.arch")
+      + ", Java " + Runtime.version() + ", Vassal " + vassalVersion() + ", module " + (gm == null ? "none" : gm.getGameName()));
     if (gm == null) return;
     ModuleIcon.setDockIcon(gm.getGameName(), aboutImage(gm));
     DockName.set(gm.getLocalizedGameName());
+  }
+
+  /** One line in Vassal's errorLog (Help > Show error log), "Vassal fix: ...": what the fix did on this computer. */
+  static void log(String line) {
+    try { org.slf4j.LoggerFactory.getLogger(VassalFix.class).info("Vassal fix: {}", line); }
+    catch (Throwable e) { System.err.println("Vassal fix: " + line); }
   }
 
   static boolean isMac() {

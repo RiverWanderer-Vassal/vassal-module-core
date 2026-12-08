@@ -56,10 +56,12 @@ final class DockName {
       final Object status = f.handle(f.symbol(ls, "_LSSetApplicationInformationItem"), f.integer, f.integer, f.address, f.address, f.address, f.address)
         .invokeWithArguments(DEFAULT_SESSION, asn, key, cname, f.nul);
       result = Integer.valueOf(0).equals(status) ? "renamed" : "Launch Services refused it (" + status + ")";
+      VassalFix.log("Dock name \"" + name.trim() + "\": " + result);
       return "renamed".equals(result);
     }
     catch (Throwable t) {   // a decoration only: never stop a module over it
       result = "not available: " + t;
+      VassalFix.log("Dock name: " + result);
       return false;
     }
   }
