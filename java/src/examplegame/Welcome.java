@@ -27,8 +27,10 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
   @Override
   public void addTo(Buildable parent) {
     GameModule.getGameModule().getGameState().addGameComponent(this);
+    // VASSAL FIX, to be removed (core-rules, "Vassal fixes"): About, Mac Dock icon and name. First: on a Mac the
+    // Player may restart itself under the module's name, and then nothing else is set up here.
+    if (vmcore.vassalfix.VassalFix.install(null)) return;
     GameReports.install();   // every game logged; Help > Report and the test report (core-rules, "Reporting")
-    vmcore.vassalfix.VassalFix.install(null);   // VASSAL FIX, to be removed: About and Mac Dock icon (core-rules, "Vassal fixes")
   }
 
   @Override
