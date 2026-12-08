@@ -25,6 +25,13 @@ Standard Java and Vassal's public API only (no `sun.*`, `jdk.internal.*`, `com.s
 deprecated. The module must load and play by hand without the custom code (`./build.sh --plain`).
 <Say here if a module family allows no custom code at all, e.g. "the v4 modules: no Java" (C&C example).>
 
+### vassal-fixes
+Where Vassal falls short of a standard and a fix is proposed to Vassal, core carries it as isolated module code
+(`java/src/vmcore/vassalfix/`, marked "VASSAL FIX, TO BE REMOVED") until a Vassal release has it: first, one
+About for the module where the system puts it, an About box that follows the system, and the module's own Mac
+Dock icon (Vassal PRs 15381 and 15385). Every game calls `VassalFix.install` in its `addTo`. See core-rules,
+"Vassal fixes", for how to remove it.
+
 ### versions-and-changelog
 Every delivered build bumps the version and adds a `module/CHANGELOG.txt` line. Version format:
 <e.g. 0.1.74 for development, 4.0.6a17 for alphas (C&C example)>.
