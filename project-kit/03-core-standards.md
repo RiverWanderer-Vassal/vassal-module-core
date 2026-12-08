@@ -27,7 +27,7 @@ deprecated. The module must load and play by hand without the custom code (`./bu
 
 ### vassal-fixes
 Where Vassal falls short of a standard and a fix is proposed to Vassal, core carries it as isolated module code
-(`java/src/vmcore/vassalfix/`, marked "VASSAL FIX, TO BE REMOVED") until a Vassal release has it: first, one
+(vassal-base `vbase.vassalfix`, copied into core `java/src/vbase/`, marked "VASSAL FIX, TO BE REMOVED") until a Vassal release has it: first, one
 About for the module where the system puts it, an About box that follows the system, and the module's own Mac
 Dock icon (Vassal PRs 15381 and 15385). Every game calls `VassalFix.install` in its `addTo`. See core-rules,
 "Vassal fixes", for how to remove it.
