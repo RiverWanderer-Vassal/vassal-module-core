@@ -25,7 +25,13 @@ public class Check extends VassalTest {
     final java.awt.Point next = new java.awt.Point(start.x + 100, start.y);
     final String to = map.locationName(next);
     expect("move is logged", move(inf2, next), "* Blue 2nd Inf moves from " + from + " to " + to + " *");
-    expect("a shuffle within one place is not logged", move(inf2, new java.awt.Point(next.x + 5, next.y + 5)), "");
+    final java.awt.Point shuffle = new java.awt.Point(next.x + 5, next.y + 5);
+    final String where = "start " + start + " (" + from + "), next " + next + " (" + to + "), piece now "
+      + inf2.getPosition() + " (" + loc(inf2) + "), shuffle " + shuffle + " (" + map.locationName(shuffle) + ")";
+    final String shuffled = move(inf2, shuffle);
+    expect("a shuffle within one place is not logged", shuffled, "");
+    // CI on PR 16 once logged this shuffle as E2 to F2 (not reproduced in 12 local runs): print the positions if it recurs
+    if (!shuffled.isEmpty()) System.out.println("     positions: " + where);
     move(inf2, start);
     logged("flip", key(inf, KeyEvent.VK_F), "flips Blue 1st Inf");
     expect("flipped", inf.getName(), "Blue 1st Inf (reduced)");
