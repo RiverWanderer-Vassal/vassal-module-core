@@ -88,7 +88,9 @@ core copies it at a release tag into `java/src/vbase/` with `tools/sync-base.sh`
   `addTo`: `if (vbase.vassalfix.VassalFix.install(null)) return;` (the standard About box), or
   `install(MyAbout::open)` for a game that draws its own About page. When it returns true the Player is about to
   halt for the Dock name's restart, so nothing else may be set up. `vmcore.vassalfix.VassalFix` still passes the
-  call on for games not yet changed. `test/CheckVassalFix.java` (run by `VassalTest`) checks it in every build.
+  call on for games not yet changed. **Pack `vbase` into the module:** `V.custom_code` in `src/vmod.py` does; a game whose
+  own `build.py` copies compiled packages itself must copy `vbase` beside its package and `vmcore`, or every test
+  fails with `NoClassDefFoundError: vbase/vassalfix/VassalFix` (Waterloo 200, 2026-12-09). `test/CheckVassalFix.java` (run by `VassalTest`) checks it in every build.
 - **To remove:** as vassal-base `docs/vassal-fixes.md` says, then delete `test/CheckVassalFix.java` and its line in
   `VassalTest`, and the `VassalFix.install` line in each game's `addTo`.
 
