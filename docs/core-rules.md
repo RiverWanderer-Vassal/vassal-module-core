@@ -25,6 +25,10 @@ rules with their reasons.
   makes it from `help/`, and `VassalTest` checks each Help page opens.
 
 ## What players see
+- **Never write `GameModule.getUserId()` anywhere.** It is derived from the player's Vassal password. Keep it out of
+  logs, saves, chat, reports, Discord and any service. Comparing it in memory with the roster's `playerId`, as Vassal
+  does, is fine. To name players, use the roster's player names. To tell computers apart, use a random id made for
+  the session (as `vbase.fair` does). Here I Stand found and fixed a leak (2026-12-09).
 - **Logs are essential.** Every game action reports in the chat log (a Report Action, `seq.report`), so a
   .vlog is a full record of the game that can be replayed and analysed. `Check.logged` tests it; a new
   command without a report line is not finished.
