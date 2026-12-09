@@ -35,6 +35,19 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
     vbase.discord.DiscordStatus.start(new vbase.discord.DiscordStatus.Host() {
       @Override public String name() { return GameModule.getGameModule().getGameName(); }
       @Override public String asset() { return "vassal"; }   // a game uses its own picture's key
+      @Override public String turnBased() { return vbase.room.TurnBased.status(); }
+    });
+    // Fair Play dice and turn-based play (core-rules, "Fair Play dice", "Turn-based play"): the report id is the
+    // module's label on the service. With no rules code, the side that moves keeps the move until it passes it
+    // (Turn-based > Pass the move to...); a game with rules returns the side whose decision comes next.
+    final String service = "ExampleGame";
+    vbase.fair.FairPlay.start(() -> service);
+    vbase.room.TurnBased.start(new vbase.room.TurnBased.Host() {
+      @Override public String serviceModule() { return service; }
+      @Override public String awaiting() {
+        final String me = VASSAL.build.module.PlayerRoster.getMySide();
+        return me == null || me.isEmpty() || VASSAL.build.module.PlayerRoster.isSoloSide(me) ? "Blue" : me;
+      }
     });
   }
 
