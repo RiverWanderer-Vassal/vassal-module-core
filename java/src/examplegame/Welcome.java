@@ -31,12 +31,18 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
     // Player may restart itself under the module's name, and then nothing else is set up here.
     if (vbase.vassalfix.VassalFix.install(null)) return;
     GameReports.install();   // every game logged; Help > Report and the test report (core-rules, "Reporting")
+    // the player's Discord status (core-rules, "Discord status"); a game adds turn(), bot() and so on
+    vbase.discord.DiscordStatus.start(new vbase.discord.DiscordStatus.Host() {
+      @Override public String name() { return GameModule.getGameModule().getGameName(); }
+      @Override public String asset() { return "vassal"; }   // a game uses its own picture's key
+    });
   }
 
   @Override
   public void removeFrom(Buildable parent) {
     GameModule.getGameModule().getGameState().removeGameComponent(this);
     vmcore.Reports.uninstall();
+    vbase.discord.DiscordStatus.stop();
   }
 
   @Override
