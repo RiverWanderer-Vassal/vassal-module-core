@@ -56,6 +56,13 @@ Every asset Claude makes or fixes (art, sounds, chart images, player aids) is sa
   (`04-folders-and-delivery.md`), never Dropbox. The ready-to-share release copy goes to Dropbox only when
   Mark asks ("dev to live"); never unasked. `deliver.sh` refuses a Dropbox path unless told.
 
+## releases-on-issues-repo: releases go through the public issues repo
+- **Why:** Mark, 2026-12-09: "pushing all public releases via the public issues repo ... should be a general
+  rule"; "we do also need a way to publish dev releases".
+- **How to apply:** `tools/publish-release.sh` makes a GitHub release on RiverWanderer-Vassal/vassal-module-issues
+  (tag `<key>-v<version>`; a test build `--dev`, pre-release `<key>-v<version>-dev`) and updates
+  `releases/versions.json`. Only when Mark asks; see `docs/core-rules.md`, Workflow.
+
 ## stubs-one-in-one-out: one-in-one-out stubs with Previous
 A delivered .vmod keeps the same file name every time (replaced in place). Beside it is one stub,
 `<Name>-v<version>.txt`, holding the version, date, checksum, a `Previous: <version>` line and the
