@@ -25,5 +25,6 @@
 - [ ] Played by hand in the oldest supported Vassal (`vassalVersion`) and the newest 3.8.x, including online.
 - [ ] Release PR has `Release: vX.Y.Z`; the tag and GitHub Release follow the merge.
 - [ ] Release notes (<e.g. a PDF for the Vassal library page, so links work (C&C example)>).
-- [ ] Release copy to Dropbox only if Mark asks ("dev to live").
+- [ ] Release copy to Dropbox only if Mark asks ("dev to live"); then `tools/publish-release.sh` (GitHub release on
+      vassal-module-issues). A test build for testers: `tools/publish-release.sh --dev` when he asks.
 - [ ] Announce: <e.g. Vassal news, then BGG, then the active site thread (C&C example)>.
