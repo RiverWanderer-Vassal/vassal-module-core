@@ -49,6 +49,12 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
         return me == null || me.isEmpty() || VASSAL.build.module.PlayerRoster.isSoloSide(me) ? "Blue" : me;
       }
     });
+    // Sealed choices (core-rules, "Sealed choices"): a game whose rules have secret simultaneous choices seals them; the
+    // example only reports each opened choice in the chat log.
+    vbase.sealed.Sealed.start((what, side, text, ok) -> {
+      final GameModule gm = GameModule.getGameModule();
+      if (gm.getChatter() != null) gm.getChatter().show("* " + side + " (" + what + "): " + text);
+    });
   }
 
   @Override
