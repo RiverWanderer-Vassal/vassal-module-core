@@ -39,7 +39,7 @@ downloads the Linux build of 3.8.4 (the current release) into `~/vassal`. On Lin
 | `test/CheckReports.java` | (core) run by `VassalTest` after `Check`: the logs and reports, against a local stand-in for the report service |
 | `test/CheckVassalFix.java` | (core, Vassal fix) run by `VassalTest` after `CheckReports`: About placement, the About box, the Dock icon's drawing; writes `out/vassalfix-*.png` |
 | `test/VassalTest.java` | (core) loads the .vmod as Vassal does, starts a game, checks each Help page opens; helpers for `Check`. Vassal's prefs and logs for the tests go under `out/vassal/`, never the player's own Vassal folder |
-| `tools/` | `vassal-lib.sh`, `jdk-check.sh` (no JDK internals), `deprecation-check.sh` (no deprecated Vassal API), `deliver.sh` (delivery with a version stub), `publish-release.sh` (a public or test release on the issues repo) |
+| `tools/` | `vassal-lib.sh`, `jdk-check.sh` (no JDK internals), `deprecation-check.sh` (no deprecated Vassal API), `deliver.sh` (delivery with a version stub), `publish-release.sh` (a public or test release on the issues repo), `get-art.sh` (publisher art from its private art repo) |
 | `module/` | `LICENSE.txt`, `CREDITS.txt`, `CHANGELOG.txt` (all shipped in the .vmod), `DESCRIPTION.md` |
 | `docs/` | `core-rules.md` (core: rules for every module), `handover.md` (state and decisions), `copyright.md` (permission and release checklist) |
 | `.github/` | build-and-test workflow, release tagging on merge, PR template |
