@@ -49,6 +49,9 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
         return me == null || me.isEmpty() || VASSAL.build.module.PlayerRoster.isSoloSide(me) ? "Blue" : me;
       }
     });
+    // The pending-moves badge (core-rules, "Pending-moves badge"): a preference, asked once for all the player's modules;
+    // the key is the module's release key (release.key in module.json, else the report id in lower case)
+    vbase.badge.PendingBadge.start(() -> "examplegame");
     // Sealed choices (core-rules, "Sealed choices"): a game whose rules have secret simultaneous choices seals them; the
     // example only reports each opened choice in the chat log.
     vbase.sealed.Sealed.start((what, side, text, ok) -> {
@@ -62,6 +65,7 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
     GameModule.getGameModule().getGameState().removeGameComponent(this);
     vmcore.Reports.uninstall();
     vbase.discord.DiscordStatus.stop();
+    vbase.badge.PendingBadge.stop();
   }
 
   @Override
