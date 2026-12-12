@@ -5,6 +5,7 @@
 | Game, designer, publisher, year | |
 | In print? | |
 | Publisher's Vassal policy (link) | |
+| Reuse terms for the "Reusing this module" section (policy link, or none published: whom to ask) | |
 | Permission for a public module (who, when, link to the email) | |
 | Art used, and its source | |
 | Rules PDF in the module? (only with permission) | |

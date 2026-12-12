@@ -67,6 +67,18 @@ EOT
             else printf '# %s\n' "$SPDX" | cat - "$f" > "$f.tmp"; fi; mv "$f.tmp" "$f";;
     esac
   done
+else
+  # every module says how its publisher's content may be reused (docs/core-rules.md, "Licences"); fill in the
+  # placeholders from docs/copyright.md, as in module/LICENSE.txt
+  cat >> README.md <<'EOT'
+
+## Reusing this module
+Thinking of reusing material from this module? <Publisher>'s content in it (the art, map, counters and cards, the
+game's names, and any rules text) belongs to <publisher or present rights holder>. <Either: You may reuse it only
+under <its fan or electronic-module policy, with the link>; for anything that policy does not allow, ask <publisher,
+contact>. Or, where the publisher has published no such terms: Ask <publisher, contact> before reusing any of it.>
+This module's code is under the licence set out in LICENSE.
+EOT
 fi
 rm -rf templates
 RID=$(printf '%s' "$NAME" | tr -cd 'A-Za-z0-9'); export NAME SHORT PKG RID PUBLISHER
