@@ -6,3 +6,10 @@ or "CC BY-NC-SA 4.0">.
 Game artwork, rules and names belong to their publisher and are used <with permission / under the publisher's
 Vassal policy: cite it>. This module is unofficial and is not endorsed by <publisher> or <designer>.
 At least one player should own the physical game.
+
+Reusing this module
+Thinking of reusing material from this module? <Publisher>'s content in it (the art, map, counters and cards, the
+game's names, and any rules text) belongs to <publisher or present rights holder>. <Either: You may reuse it only
+under <its fan or electronic-module policy, with the link>; for anything that policy does not allow, ask <publisher,
+contact>. Or, where the publisher has published no such terms: Ask <publisher, contact> before reusing any of it.>
+This module's code is under the licence set out in LICENSE.
