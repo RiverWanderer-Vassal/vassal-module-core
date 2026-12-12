@@ -68,7 +68,10 @@ for side, units in L.UNITS.items():
 # ------------------------------------------------------------------ buildFile
 custom = os.path.isdir(os.path.join(OUT, 'modcode', PKG))
 x = V.XML()
-x.open('VASSAL.launch.BasicModule', ModuleOther1='', ModuleOther2='', VassalVersion=CFG['vassalVersion'],
+# the publisher's notice in Vassal's About box ("notice" in module.json, up to three lines; the box takes <br>): for a
+# GMT game, GMT's Fan Creation Policy notice (new-module.sh --publisher GMT; docs/core-rules.md, "Licences")
+NOTICE = CFG.get('notice') or []
+x.open('VASSAL.launch.BasicModule', ModuleOther1=NOTICE[0] if NOTICE else '', ModuleOther2='<br>'.join(NOTICE[1:]), VassalVersion=CFG['vassalVersion'],
        description=CFG['description'], name=NAME, nextPieceSlotId=_gpid[0] + 1, version=VERSION)
 x.leaf('VASSAL.build.module.BasicCommandEncoder')
 V.documentation(x, about_image=L.ABOUT_IMAGE, title=f'About {NAME}')
@@ -110,6 +113,10 @@ for f in ('LICENSE.txt', 'CREDITS.txt', 'CHANGELOG.txt'):
     p = os.path.join(ROOT, 'module', f)
     if os.path.exists(p):
         shutil.copy(p, os.path.join(WORK, f))
+# a module whose game code is under the Fan Module Source Licence carries both licence texts (its section 1.4)
+for f in ('LICENSE-FAN-MODULE.md', 'LICENSE-LGPL-2.1.txt'):
+    if os.path.exists(os.path.join(ROOT, f)):
+        shutil.copy(os.path.join(ROOT, f), os.path.join(WORK, f))
 if custom:
     V.custom_code(OUT, WORK, PKG)   # the game's package and core's vmcore
 
