@@ -74,6 +74,7 @@ description has a line `Release: vX.Y.Z`: the `release-tag` workflow tags the me
 
 ## Licence
 The source code in this repository is under the GNU Lesser General Public License 2.1 (`LICENSE`), like
-RiverWanderer-Vassal/vassal-base (Mark, 2026-12-10). The publisher's art, rule books and texts are not part of it:
+RiverWanderer-Vassal/vassal-base (Mark, 2026-12-10). A module may put its own game files under the Fan Module Source Licence
+1.0 instead (GMT games: `new-module.sh --publisher GMT`; `docs/core-rules.md`, "Licences"); core files stay LGPL. The publisher's art, rule books and texts are not part of it:
 they are not in this repository, are fetched from a private art repository at build time, and stay under their
 owners' terms (see `module/LICENSE.txt` and `docs/copyright.md`).

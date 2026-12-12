@@ -1,6 +1,8 @@
 #!/bin/bash
 # Start a new module project from this template.
-# Usage: ./new-module.sh "Game Name" SHORT package [target folder]
+# Usage: ./new-module.sh [--publisher GMT] "Game Name" SHORT package [target folder]
+#   --publisher GMT  a GMT game (docs/core-rules.md, "Licences"): the game's own code under the Fan Module Source
+#                    Licence 1.0 (core files stay LGPL 2.1), GMT's three-line notice in the About box and module/LICENSE.txt
 #   Game Name  the module name Vassal shows (module.json "name")
 #   SHORT      short form for docs and chat, e.g. W1815 or RD
 #   package    Java package for custom code: lower case letters and digits, e.g. w1815
@@ -9,7 +11,10 @@
 # with one commit. Then: cd into it, ./build.sh, and start editing src/layout.py and src/build.py.
 # project-kit/ is not copied: it sets up the Claude project, once per project, not once per module.
 set -euo pipefail
-[ $# -ge 3 ] || { sed -n '2,9p' "$0"; exit 2; }
+PUBLISHER=""
+if [ "${1:-}" = --publisher ]; then PUBLISHER=${2:-}; shift 2; fi
+case "$PUBLISHER" in ""|GMT) ;; *) echo "--publisher: only GMT so far"; exit 2;; esac
+[ $# -ge 3 ] || { sed -n '2,12p' "$0"; exit 2; }
 NAME=$1; SHORT=$2; PKG=$3
 [[ $PKG =~ ^[a-z][a-z0-9]*$ ]] || { echo "package must be lower case letters and digits, starting with a letter"; exit 2; }
 SRC=$(cd "$(dirname "$0")" && pwd)
@@ -19,9 +24,37 @@ mkdir -p "$DEST"
 ( cd "$SRC" && tar cf - --exclude=./out --exclude=./dist --exclude=./.git --exclude=./new-module.sh --exclude=./project-kit --exclude=./.core-version . ) | ( cd "$DEST" && tar xf - )
 cd "$DEST"
 mv java/src/examplegame "java/src/$PKG"
-mv templates/CLAUDE.module.md CLAUDE.md && rmdir templates 2>/dev/null || true   # the core's own notes stay in core
-RID=$(printf '%s' "$NAME" | tr -cd 'A-Za-z0-9'); export NAME SHORT PKG RID
-find . -type f \( -name '*.py' -o -name '*.java' -o -name '*.md' -o -name '*.txt' -o -name '*.json' -o -name '*.html' -o -name '*.sh' -o -name '*.yml' \) -print0 |
+mv templates/CLAUDE.module.md CLAUDE.md   # the core's own notes stay in core
+if [ "$PUBLISHER" = GMT ]; then
+  # the game's own code under the Fan Module Source Licence; core files keep the LGPL (Mark, 2026-12-12)
+  mv LICENSE LICENSE-LGPL-2.1.txt
+  mv templates/fan-module/LICENSE templates/fan-module/LICENSE-FAN-MODULE.md .
+  perl -pi -e "s/\bYEAR\b/$(date +%Y)/" LICENSE-FAN-MODULE.md
+  cat > module/LICENSE.txt <<'EOT'
+Example Game Vassal module
+
+Vassal module produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx).
+All original game content for Example Game is copyright and TM GMT Games, LLC, and may be used only under that policy.
+An unofficial community project; not an official GMT Games release.
+
+The module's code: shared Vassal code under the GNU Lesser General Public License 2.1 (LICENSE-LGPL-2.1.txt); this
+game's own code under the Fan Module Source Licence 1.0 (LICENSE-FAN-MODULE.md): only to play Example Game in Vassal
+or CyberBoard, free of charge, no ports, no commercial use. At least one player should own the physical game.
+EOT
+  # every game source file says which licence it is under (core files are LGPL and keep their own header)
+  SPDX="SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Example Game game code, not LGPL."
+  for f in java/src/$PKG/*.java test/*.java src/*.py; do
+    grep -qx "$(printf '%s' "${f#./}")" core-files.txt && continue
+    case "$f" in
+      *.java) printf '// %s\n' "$SPDX" | cat - "$f" > "$f.tmp" && mv "$f.tmp" "$f";;
+      *.py) if head -1 "$f" | grep -q '^#!'; then { head -1 "$f"; printf '# %s\n' "$SPDX"; tail -n +2 "$f"; } > "$f.tmp"
+            else printf '# %s\n' "$SPDX" | cat - "$f" > "$f.tmp"; fi; mv "$f.tmp" "$f";;
+    esac
+  done
+fi
+rm -rf templates
+RID=$(printf '%s' "$NAME" | tr -cd 'A-Za-z0-9'); export NAME SHORT PKG RID PUBLISHER
+find . -type f \( -name LICENSE -o -name '*.py' -o -name '*.java' -o -name '*.md' -o -name '*.txt' -o -name '*.json' -o -name '*.html' -o -name '*.sh' -o -name '*.yml' \) -print0 |
   xargs -0 perl -pi -e 's/Example Game/$ENV{NAME}/g; s/\bEXG\b/$ENV{SHORT}/g; s/examplegame/$ENV{PKG}/g; s/\bExampleGame\b/$ENV{RID}/g'
 python3 - <<'PY'
 import json, os
@@ -32,6 +65,13 @@ c['deliverDir'] = '~/Library/Mobile Documents/com~apple~CloudDocs/Claude Vassal 
 # the module's id with the report service (docs/core-rules.md, "Reporting"); fill in vendor, designer, series, blurb
 import re
 c['report'] = {'id': re.sub(r'[^A-Za-z0-9]', '', os.environ['NAME']), 'vendor': '', 'designer': '', 'series': '', 'blurb': ''}
+if os.environ.get('PUBLISHER') == 'GMT':
+    # GMT's three-line Fan Creation Policy notice (Mark, 2026-12-12; art-gmt GMT-VASSAL-LICENCE.md): Vassal's About box
+    c['notice'] = ["Vassal module produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx).",
+                   f"All original game content for {os.environ['NAME']} is copyright and TM GMT Games, LLC, and may be used only under that policy.",
+                   "An unofficial community project; not an official GMT Games release."]
+    c['report']['vendor'] = 'GMT Games'
+
 json.dump(c, open(p, 'w'), indent=2); open(p, 'a').write('\n')
 PY
 # record which core this module starts from (tools/sync-core.sh keeps it up to date)
