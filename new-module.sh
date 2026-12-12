@@ -40,6 +40,22 @@ An unofficial community project; not an official GMT Games release.
 The module's code: shared Vassal code under the GNU Lesser General Public License 2.1 (LICENSE-LGPL-2.1.txt); this
 game's own code under the Fan Module Source Licence 1.0 (LICENSE-FAN-MODULE.md): only to play Example Game in Vassal
 or CyberBoard, free of charge, no ports, no commercial use. At least one player should own the physical game.
+
+Reusing this module
+Thinking of reusing material from this module? GMT Games' content in it (the art, map, counters and cards, the
+game's names, and any card or rules text) is copyright and TM GMT Games, LLC. You may reuse it only under GMT
+Games' Fan Creation Policy, https://www.gmtgames.com/t-licensing.aspx; for anything that policy does not allow, ask
+GMT Games (licensing@gmtgames.com). This module's code is under the licences set out in LICENSE.
+EOT
+  # the same statement in the README (Mark, 2026-12-12: "a statement referring to GMT's policy for anyone considering
+  # reusing material sourced from the Vassal module")
+  cat >> README.md <<'EOT'
+
+## Reusing this module
+Thinking of reusing material from this module? GMT Games' content in it (the art, map, counters and cards, the
+game's names, and any card or rules text) is copyright and TM GMT Games, LLC. You may reuse it only under GMT
+Games' Fan Creation Policy, https://www.gmtgames.com/t-licensing.aspx; for anything that policy does not allow, ask
+GMT Games (licensing@gmtgames.com). This module's code is under the licences set out in LICENSE.
 EOT
   # every game source file says which licence it is under (core files are LGPL and keep their own header)
   SPDX="SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Example Game game code, not LGPL."
