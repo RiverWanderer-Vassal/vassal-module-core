@@ -57,6 +57,8 @@ game's names, and any card or rules text) is copyright and TM GMT Games, LLC. Yo
 Games' Fan Creation Policy, https://www.gmtgames.com/t-licensing.aspx; for anything that policy does not allow, ask
 GMT Games (licensing@gmtgames.com). This module's code is under the licences set out in LICENSE.
 EOT
+  # the About names GMT and links its policy (core-rules, "About")
+  perl -pi -e 's/PUBLISHER = "";/PUBLISHER = "GMT Games";/; s/POLICY_URL = null;/POLICY_URL = "https:\/\/www.gmtgames.com\/t-licensing.aspx";/' "java/src/$PKG/GameAbout.java"
   # every game source file says which licence it is under (core files are LGPL and keep their own header)
   SPDX="SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Example Game game code, not LGPL."
   for f in java/src/$PKG/*.java test/*.java src/*.py; do

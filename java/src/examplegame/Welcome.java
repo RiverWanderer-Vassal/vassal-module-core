@@ -29,7 +29,8 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
     GameModule.getGameModule().getGameState().addGameComponent(this);
     // VASSAL FIX, to be removed (core-rules, "Vassal fixes"): About, Mac Dock icon and name. First: on a Mac the
     // Player may restart itself under the module's name, and then nothing else is set up here.
-    if (vbase.vassalfix.VassalFix.install(null)) return;
+    // The About (core-rules, "About"): the standard About pattern, in the place the system puts About.
+    if (vbase.vassalfix.VassalFix.install(GameAbout::show)) return;
     GameReports.install();   // every game logged; Help > Report and the test report (core-rules, "Reporting")
     // the player's Discord status (core-rules, "Discord status"); a game adds turn(), bot() and so on
     vbase.discord.DiscordStatus.start(new vbase.discord.DiscordStatus.Host() {
