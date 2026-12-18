@@ -47,6 +47,7 @@ java/src/vbase/hands/HandService.java
 java/src/vbase/hands/HiddenHands.java
 java/src/vbase/sealed/Sealed.java
 java/src/vbase/ui/ToolsMenu.java
+java/src/vbase/ui/Settings.java
 java/src/vbase/pending/Pending.java
 java/src/vbase/pending/Entry.java
 java/src/vbase/pending/Json.java

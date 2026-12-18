@@ -25,6 +25,9 @@ rules with their reasons.
   makes it from `help/`, and `VassalTest` checks each Help page opens.
 
 ## What players see
+- **Preferences or Settings** (Mark, 2026-12-18): player text that sends the player to Vassal's Preferences uses
+  `vbase.ui.Settings.where()` ("Settings (Cmd+,)" on macOS 13 and later, "Preferences (Cmd+,)" on older Macs, "File >
+  Preferences" on Windows and Linux), never a fixed "Preferences".
 - **Never write `GameModule.getUserId()` anywhere.** It is derived from the player's Vassal password. Keep it out of
   logs, saves, chat, reports, Discord and any service. Comparing it in memory with the roster's `playerId`, as Vassal
   does, is fine. To name players, use the roster's player names. To tell computers apart, use a random id made for
