@@ -253,6 +253,15 @@ its own fan or licensing policy, use its wording in place of GMT's.
   bar on the Start Screen or in the browser; Privacy lists only the module's real features, with true retention
   periods; LICENSE/README notice and "Reusing this module"; no rule book PDFs in the package.
 
+## Map buttons and hand windows (every module; Mark, 2026-12-18)
+- **Map buttons** ("Vassal+" map options): every play map has the buttons at the top right of its visible area: zoom
+  in, zoom out, the whole map, and a comment button where the game takes comments (`vbase.ui.MapButtons.add`). They
+  float over the map, so a click never reaches a piece.
+- **Hand windows:** every player hand or private map in a window of its own opens fitted to its contents the first
+  time, is moved and resized freely, and opens again as the player left it, kept per arrangement of screens
+  (`vbase.ui.HandWindows.manage`). Never a fixed size or place.
+- The template's `Welcome.setup` does both for every map at the first game; vassal-base `docs/map-and-hands.md`.
+
 ## Art and files
 - **Assets are saved twice:** in the repo (`assets/`, or `ART_DIR` for art that may not be committed) and in
   the delivery folder (`tools/deliver.sh` copies `assets/`). Never leave a made or fixed asset only in `out/`.

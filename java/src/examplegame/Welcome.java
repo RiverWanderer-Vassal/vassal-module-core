@@ -69,8 +69,18 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
     vbase.badge.PendingBadge.stop();
   }
 
+  /** The map buttons and hand windows are set up once, at the first game (core-rules, "Map buttons and hand windows"). */
+  private boolean mapsDone;
+
   @Override
   public void setup(boolean gameStarting) {
+    if (gameStarting && !mapsDone) {
+      mapsDone = true;
+      for (VASSAL.build.module.Map m : GameModule.getGameModule().getAllDescendantComponentsOf(VASSAL.build.module.Map.class)) {
+        if (m instanceof VASSAL.build.module.PrivateMap) vbase.ui.HandWindows.manage(m, "examplegame");   // hands: placed and sized freely
+        else vbase.ui.MapButtons.add(m, null);                                                         // zoom in, out, whole map
+      }
+    }
     if (gameStarting) {
       final GameModule gm = GameModule.getGameModule();
       gm.warn("Welcome to " + gm.getGameName() + " v" + gm.getGameVersion());
