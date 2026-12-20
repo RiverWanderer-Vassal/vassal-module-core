@@ -69,6 +69,7 @@ tools/sync-base.sh
 test/CheckVassalFix.java
 test/CheckTurnBased.java
 test/CheckSealed.java
+test/gpids_test.py
 tools/deliver.sh
 tools/get-art.sh
 tools/publish-release.sh
