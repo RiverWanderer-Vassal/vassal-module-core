@@ -19,6 +19,7 @@ java/src/vmcore/TestReport.java
 # VASSAL FIX, to be removed when Vassal has it (docs/core-rules.md, "Vassal fixes")
 java/src/vmcore/vassalfix/VassalFix.java
 # vassal-base (RiverWanderer-Vassal/vassal-base), copied into core at a tag by tools/sync-base.sh
+tools/base-drift-check.sh
 java/src/vbase/BASE_VERSION
 java/src/vbase/vassalfix/VassalFix.java
 java/src/vbase/vassalfix/AboutBox.java
