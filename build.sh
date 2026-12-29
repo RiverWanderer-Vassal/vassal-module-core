@@ -36,6 +36,8 @@ rm -rf out && mkdir -p out
 for f in $(find java/src/vbase -type f 2>/dev/null | sort); do
   grep -qxF "$f" core-files.txt || { echo "FAIL: $f is not in core-files.txt"; exit 1; }
 done
+# ... and exactly as the vassal-base tag in BASE_VERSION: a change made in a copy is undone by the next sync
+tools/base-drift-check.sh
 if [ $PLAIN = 0 ] && [ -n "$(find java/src -name '*.java' 2>/dev/null)" ]; then
   tools/jdk-check.sh java
   javac -Xlint:-options --release 11 -encoding UTF-8 -cp "$LIBMIN/*" -d out/modcode $(find java/src -name '*.java')
